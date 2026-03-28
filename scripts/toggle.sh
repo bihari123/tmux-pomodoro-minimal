@@ -18,6 +18,7 @@ start_session() {
 	local end=$(( $(date +%s) + mins * 60 ))
 	set_tmux_option "@pomodoro-status" "$mode"
 	set_tmux_option "@pomodoro-end" "$end"
+	set_tmux_option "@pomodoro-notified" "0"
 	tmux run-shell -b "$CURRENT_DIR/tick.sh"
 	tmux display-message "Pomodoro: ${mode} session started (${mins}m)"
 }
@@ -27,6 +28,7 @@ stop_session() {
 	set_tmux_option "@pomodoro-status" "off"
 	set_tmux_option "@pomodoro-end" ""
 	set_tmux_option "@pomodoro-streak" "0"
+	set_tmux_option "@pomodoro-notified" "0"
 	tmux display-message "Pomodoro: stopped, streak reset"
 }
 

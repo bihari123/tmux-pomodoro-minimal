@@ -3,6 +3,7 @@
 CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 source "$CURRENT_DIR/shared.sh"
 
+set_tmux_option "@pomodoro-notified" "$(date +%s)"
 mode=$1
 streak=$(get_tmux_option "@pomodoro-streak" "0")
 
